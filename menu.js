@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
             card.querySelector('.card-title').textContent = product.title;
             card.querySelector('.card-price').textContent = `R$ ${product.price}`;
             card.querySelector('.card-category').textContent = product.category.name;
+            card.querySelector('.btn-small').href = `detail.html?id=${product.id}`;
             lista.appendChild(card);
         });
     }

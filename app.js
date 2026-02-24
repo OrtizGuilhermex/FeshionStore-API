@@ -17,9 +17,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 newCard.querySelector('.btn-small').href = `detail.html?id=${product.id}`;
                 featureList.appendChild(newCard);
             });
-        } catch (error) { 
-            console.error('Erro na listagem:', error); 
+        } catch (error) {
+            console.error('Erro na listagem:', error);
         }
     }
+
     fetchProducts();
 });
+
+function toggleTheme() {
+    const root = document.documentElement;
+    const currentTheme = root.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+    root.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+}
